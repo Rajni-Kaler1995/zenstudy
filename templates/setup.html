@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Setup - ZenStudy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* ========== SAME THEME FROM LOGIN ========== */
+    body {
+      background: linear-gradient(-45deg, #FF9AA2, #FFB7B2, #B5EAD7, #C7CEEA);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(25px);
+      border-radius: 28px;
+      padding: 50px 40px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      animation: slideUp 1s ease;
+      z-index: 10;
+      position: relative;
+      text-align: center;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #44403C, #78716C);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      color: #78716C;
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    .field {
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #44403C;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background: rgba(255,255,255,0.9);
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      transition: all 0.3s ease;
+      appearance: none;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #C7CEEA;
+      box-shadow: 0 8px 25px rgba(199, 206, 234, 0.35);
+      transform: scale(1.02);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px;
+      border-radius: 16px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #44403C, #292524);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(41, 37, 36, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(41, 37, 36, 0.35);
+    }
+
+    /* Floating background shapes */
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      animation: float 25s infinite alternate;
+      z-index: 0;
+    }
+
+    .shape-1 {
+      background: #FF9AA2;
+      width: 350px;
+      height: 350px;
+      top: -10%;
+      left: -10%;
+    }
+
+    .shape-2 {
+      background: #C7CEEA;
+      width: 450px;
+      height: 450px;
+      bottom: -15%;
+      right: -10%;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0,0); }
+      100% { transform: translate(60px,40px); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+
+  <!-- Setup Card -->
+  <div class="container">
+    <h1>Quick Setup</h1>
+    <p>Tell us your goals so we personalize ZenStudy for you ✨</p>
+
+    <form action="/dashboard" method="POST">
+
+      <!-- Career Selection -->
+      <div class="field">
+        <label for="career">🎯 Career Goal</label>
+        <select name="career" id="career" required>
+          <option value="" disabled selected>Select your career</option>
+          <option>Software Engineer</option>
+          <option>Backend Developer</option>
+          <option>Frontend Developer</option>
+          <option>Data Scientist</option>
+          <option>Machine Learning Engineer</option>
+          <option>Game Developer</option>
+        </select>
+      </div>
+
+      <!-- Language Selection -->
+      <div class="field">
+        <label for="language">💻 Preferred Language</label>
+        <select name="language" id="language" required>
+          <option value="" disabled selected>Select language</option>
+          <option>C</option>
+          <option>C++</option>
+          <option>Python</option>
+          <option>Java</option>
+          <option>JavaScript</option>
+          <option>Rust</option>
+        </select>
+      </div>
+
+      <button class="btn">Continue to Dashboard 🚀</button>
+    </form>
+
+  </div>
+
+</body>
+</html>
